@@ -1,0 +1,17 @@
+.agent-memory/
+.env*
+*.local
+.DS_Store
+idea.md
+ROADMAP*
+PLAN*
+notes/
+build/
+dist/
+tmp/
+node_modules/
+.agentorg/
+*.log
+coverage/
+.worktrees/
+private/

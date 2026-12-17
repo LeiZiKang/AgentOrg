@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 280" role="img" aria-labelledby="title">
+<title id="title">AgentOrg. An owner directs product and engineering, which review the same change independently.</title>
+<rect width="1060" height="280" rx="24" fill="#122a30"/>
+<g font-family="system-ui,sans-serif" fill="#fffdf4">
+<text x="52" y="72" font-family="monospace" font-size="19" fill="#9edeca">01 / FIELD GUIDE</text>
+<text x="48" y="158" font-size="74" font-weight="700">AgentOrg</text>
+<text x="52" y="217" font-size="24">One brief. Two independent reviews.</text>
+<path d="M570 140H640V70H725 M640 140V210H725 M885 70H938V210H885 M938 140H990" stroke="#9edeca" stroke-width="3" fill="none"/>
+<g fill="#fbc686"><circle cx="570" cy="140" r="10"/><circle cx="990" cy="140" r="10"/></g>
+<g text-anchor="middle" font-size="21" font-weight="600">
+<rect x="694" y="41" width="205" height="58" rx="29" fill="#9edeca"/><text x="797" y="77" fill="#122a30">Product</text>
+<rect x="694" y="181" width="205" height="58" rx="29" fill="#fffdf4"/><text x="797" y="217" fill="#122a30">Engineering</text></g></g></svg>

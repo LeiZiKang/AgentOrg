@@ -1,0 +1,27 @@
+{
+  "revision": "example-01",
+  "workers": [
+    {
+      "id": "chart",
+      "writes": [
+        "ui/chart"
+      ]
+    },
+    {
+      "id": "tile",
+      "writes": [
+        "ui/tile"
+      ]
+    }
+  ],
+  "product": {
+    "revision": "example-01",
+    "verdict": "pass",
+    "evidence": "Synthetic layout comparison"
+  },
+  "engineering": {
+    "revision": "example-01",
+    "verdict": "pass",
+    "evidence": "Synthetic test report"
+  }
+}

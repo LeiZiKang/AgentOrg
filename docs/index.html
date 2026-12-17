@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgentOrg — One brief, two reviews</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f5ed;color:#112e32;font:17px/1.55 system-ui,sans-serif}
+main,nav,footer{width:min(1060px,90%);margin:auto}
+nav,footer,.row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+nav,footer{padding:24px 0;border-bottom:1px solid #ccd4ce}
+nav strong{font-size:24px;margin-right:auto;letter-spacing:-1px}
+a{color:inherit;text-underline-offset:4px}
+header{padding:64px 0 42px}
+h1,h2,h3,p{margin:0 0 16px}
+h1{font:normal clamp(42px,7vw,86px)/1.08 Georgia,serif;letter-spacing:-.045em;max-width:960px}
+html[lang=zh] h1{line-height:1.25;letter-spacing:-.02em}
+h2{font-size:clamp(25px,4vw,36px);line-height:1.28}
+h3{font:600 14px/1.5 monospace;text-transform:uppercase;letter-spacing:.08em}
+header p{max-width:710px;font-size:20px}
+section{padding:40px 0}
+button,.action{background:#143b3e;color:white;border:none;border-radius:30px;padding:11px 20px;cursor:pointer;font:inherit;text-decoration:none}
+button:hover,.action:hover{box-shadow:0 0 0 3px #cb874d}
+#exercise{background:#112e32;color:#fffdf4;border-radius:24px;padding:clamp(22px,4vw,48px)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+#exercise button{background:#295155;color:white}
+#exercise button[aria-pressed=true]{background:#9edeca;color:#112e32}
+#result{color:#ffd19f;display:block;margin-top:18px;min-height:4.8em}
+svg{width:100%;display:block}
+pre{overflow-x:auto;max-width:100%;padding:18px;background:#e8e8dc;font-size:14px}
+#bars{display:flex;height:94px;align-items:end;gap:5px;margin:12px 0}
+#bars button{flex:1;min-width:0;padding:0;border-radius:5px;background:#387269}
+#bars button[aria-pressed=true]{background:#b05623}
+footer{border-top:1px solid #ccd4ce;justify-content:space-between}
+@media(max-width:750px){.grid{grid-template-columns:1fr;gap:12px}header{padding:34px 0 18px}.row{gap:8px}nav{gap:12px}button{padding:9px 13px}#result{min-height:0}}
+</style></head>
+<body>
+<nav><strong>◒ AgentOrg</strong><a href="https://github.com/LeiZiKang/AgentOrg">GitHub ↗</a><button id="lang">中文</button></nav>
+<main><header>
+<h3 data-zh="协作手册 / 版本 0.1.0">Field guide / v0.1.0</h3>
+<h1 data-zh="一份需求，两次独立验收。">One brief. Two independent reviews.</h1>
+<p data-zh="Gemini 说清用户想看到什么。Codex 决定如何实现。双方分别检查同一个版本，最后由你决定是否发布。">Gemini defines what the user should see. Codex chooses how to build it. Both review the same revision. You decide when to ship.</p>
+</header>
+<section id="exercise">
+<h3 data-zh="01 / 你来做产品验收">01 / Take the product review</h3>
+<div class="grid">
+<svg viewBox="0 0 400 250" role="img" aria-labelledby="chartTitle">
+<title id="chartTitle" data-zh="示意图。早上八点以后曲线持续下降，起点是可见最高点。">Illustration. The curve falls continuously from 08:00. Its first point is the highest visible point.</title>
+<g fill="none" stroke="#3e5b5f"><path d="M35 45H370M35 115H370M35 186H370"/></g>
+<path d="M35 57C130 131 213 149 370 168L370 186H35Z" fill="#1a4547"/>
+<path d="M35 57C130 131 213 149 370 168" stroke="#9edeca" stroke-width="4" fill="none"/>
+<circle cx="35" cy="57" r="6" fill="#fbc686"/>
+<g fill="#fffdf4" font-size="15" font-family="monospace"><text x="19" y="216">08:00</text><text x="181" y="216">12:00</text><text x="334" y="216">16:00</text><text id="pin" x="49" y="48" fill="#fbc686">Peak?</text></g></svg>
+<div><h2 data-zh="早上 8 点，应该标一个峰值吗？">Is 08:00 a peak?</h2>
+<p data-zh="昨晚 10 点喝了一杯咖啡。今天还没喝，整段曲线都在下降。图上第一点最高。">One coffee at 22:00 yesterday. None today. The first point is the highest value in the visible window. The curve only falls.</p>
+<div class="row"><button id="mark" aria-pressed="false" data-zh="标为峰值">Mark peak</button><button id="omit" aria-pressed="false" data-zh="只保留曲线">Curve only</button></div>
+<output id="result" aria-live="polite"></output></div></div>
+<a href="https://github.com/LeiZiKang/AgentOrg/tree/main/examples/gemini-codex" data-zh="查看完整交接示例 →">Read the worked handoff →</a>
+</section>
+<section class="grid"><div><h3 data-zh="02 / 在本地试用">02 / Try it locally</h3>
+<h2 data-zh="检查一次交接">Check a handoff</h2>
+<p data-zh="用 Node.js 22+ 检查样例中的路径冲突、版本和验收记录。无需安装依赖。">Check path ownership, revisions and review records with Node.js 22+. No dependencies.</p>
+<p data-zh="检查通过只表示声明一致。脚本不会验证证据真伪、调用模型或授权发布。请勿放入密钥。">The checker compares declarations. It cannot verify evidence, invoke agents or authorize a release. Keep credentials out.</p></div>
+<div style="min-width:0"><pre id="install">git clone https://github.com/LeiZiKang/AgentOrg.git
+cd AgentOrg
+node scripts/check-handoff.mjs examples/gemini-codex/packet.json</pre>
+<button id="copy" data-zh="复制命令">Copy commands</button> <output id="copied"></output></div></section>
+<section><h3 data-zh="03 / 更新记录">03 / Changelog</h3><h2>0.1.0 · 2026-12-17</h2>
+<p data-zh="首版包含三份角色说明、交接模板、曲线验收与并行示例、交互练习和本地检查脚本。">Three role guides, handoff templates, chart and parallel work examples, an interactive exercise and a local checker.</p>
+<div id="bars"></div><output id="activity" aria-live="polite"></output></section></main>
+<footer><span>AgentOrg · MIT</span><a href="https://github.com/LeiZiKang/AgentOrg/blob/main/CHANGELOG.md" data-zh="查看更新记录">View changelog</a></footer>
+<script>
+const el = id => document.getElementById(id)
+let zh = new URLSearchParams(location.search).get('lang') === 'zh'
+let choice = '', days = [], selected = 0
+const words = (en,cn) => zh ? cn : en
+const labels = [...document.querySelectorAll('[data-zh]')].map(n => [n,n.textContent])
+function review() {
+  for (const id of ['mark','omit']) el(id).setAttribute('aria-pressed', String(choice === id))
+  el('pin').textContent = choice === 'omit' ? '' : words('Peak','峰值') + (choice ? '' : '?')
+  el('result').textContent = choice === 'mark' ?
+    words('Needs revision. Moving the left edge would move this label even if the coffee history stayed the same.', '需要修改。只要移动窗口左边界，标签就跟着移动，咖啡记录却完全没变。') :
+    choice === 'omit' ? words('Product pass. Keep the residual curve. Now ask engineering to check what happens if a second cup creates a new rise.', '产品验收通过。保留残留曲线。下一步让工程验证补喝第二杯后出现新上升的情况。') :
+    words('Choose the behavior you would accept.', '选一个你会验收通过的结果。')
+}
+function activity() {
+  if (!days.length) return
+  const max = Math.max(...days.map(d => d.commits),1)
+  el('bars').replaceChildren(...days.map((d,i) => {
+    const b = document.createElement('button')
+    b.title = d.date + ' · ' + d.commits
+    b.setAttribute('aria-label',b.title)
+    b.setAttribute('aria-pressed',String(selected === i))
+    b.style.height = (10 + 90*d.commits/max) + '%'
+    b.onclick = () => {selected = i; activity(); el('bars').children[i].focus()}
+    return b
+  }))
+  const day = days[selected]
+  el('activity').textContent = day.date + ' · ' + day.commits + words(' commits · snapshot total ', ' 次提交 · 快照累计 ') + day.cumulative + (day.milestone ? ' · '+day.milestone : '')
+}
+function render() {
+  document.documentElement.lang = zh ? 'zh' : 'en'
+  el('lang').textContent = words('中文','English')
+  for (const [n,en] of labels) n.textContent = words(en,n.dataset.zh)
+  el('copied').textContent = ''
+  review(); activity()
+}
+el('lang').onclick = () => {zh = !zh; render()}
+for (const id of ['mark','omit']) el(id).onclick = () => {choice = id; review()}
+el('copy').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(el('install').textContent)
+    el('copied').textContent = words('Copied','已复制')
+  } catch {el('copied').textContent = words('Select the commands above.','请手动选择上方命令。')}
+}
+render()
+fetch('./changelog-activity.json').then(r => r.json()).then(data => {
+  days = data.days.filter(d => d.date <= data.latestDate)
+  selected = days.length - 1
+  activity()
+}).catch(() => { el('bars').hidden = true })
+</script></body></html>
