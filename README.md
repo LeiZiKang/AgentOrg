@@ -65,4 +65,4 @@ Snapshot through the most recent chart refresh. Maintainers can regenerate it wi
 
 ![Update cadence](assets/changelog-activity.svg)
 
-[MIT](LICENSE) · [Changelog](CHANGELOG.md)
+[MITNC-1.1](LICENSE) · [Changelog](CHANGELOG.md)

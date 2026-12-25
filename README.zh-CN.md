@@ -65,4 +65,4 @@ node --test
 
 ![Update cadence](assets/changelog-activity.svg)
 
-[MIT](LICENSE) · [Changelog](CHANGELOG.md)
+[MITNC-1.1](LICENSE) · [Changelog](CHANGELOG.md)
